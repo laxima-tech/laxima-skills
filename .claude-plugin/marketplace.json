@@ -10,8 +10,8 @@
   },
   "plugins": [
     {
-      "name": "laxima-example-skills",
-      "description": "Example skills: company branding, team updates, skill authoring, browser testing, frontend design, canvas design",
+      "name": "laxima-skills",
+      "description": "Skills: company branding, team updates, skill authoring, browser testing, frontend design, canvas design",
       "source": "./",
       "strict": false,
       "skills": [

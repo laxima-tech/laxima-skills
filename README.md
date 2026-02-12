@@ -1,36 +1,65 @@
 # LAXIMA Skills
 
-Public skills marketplace for [Claude Code](https://claude.com/claude-code) by [LAXIMA Systems](https://laxima.tech).
+Skills marketplace for [Claude Code](https://claude.com/claude-code) by [LAXIMA Systems](https://laxima.tech).
 
-Skills are folders of instructions, scripts, and resources that Claude loads dynamically to perform specialized tasks. For more on the Agent Skills standard, see [agentskills.io](https://agentskills.io).
+Skills are folders of instructions and resources that Claude loads dynamically to perform specialized tasks. See [agentskills.io](https://agentskills.io) for the Agent Skills standard.
 
-## Example skills
+## Available Skills
 
-- **company-branding** – Apply brand colors and typography to documents and slides
-- **team-updates** – Write internal comms (3P updates, newsletters, status reports, incident reports)
-- **skill-author** – Create or update skills (workflows, scripts, references)
-- **browser-testing** – Test local web apps with Playwright (screenshots, automation)
-- **frontend-design** – Distinctive, production-grade web UIs (avoid generic AI aesthetics)
-- **canvas-design** – Visual art and posters via design philosophy (.pdf / .png)
+| Skill | Description |
+|-------|-------------|
+| **company-branding** | Apply brand colors and typography to documents |
+| **team-updates** | Write internal comms (3P updates, newsletters, status reports) |
+| **skill-author** | Create or update skills (workflows, scripts, references) |
+| **browser-testing** | Test local web apps with Playwright (screenshots, automation) |
+| **frontend-design** | Production-grade web UIs |
+| **canvas-design** | Visual art and posters via canvas with bundled fonts |
 
-## Install from LAXIMA marketplace
+## Installation Guide
 
-Register the LAXIMA marketplace in Claude Code:
+Requires [Claude Code](https://claude.com/claude-code). For full details see the [plugin marketplace docs](https://code.claude.com/docs/en/plugin-marketplaces).
 
-```
-/plugin marketplace add Laxima-Systems/laxima-skills
-```
+### Step 1: Add the LAXIMA marketplace
 
-Then install skills:
-
-1. **Browse**: Select **Browse and install plugins**, then **laxima-skills**
-2. **Choose**: Select **laxima-example-skills** (or another plugin)
-3. **Install**: Select **Install now**
-
-Or install the example plugin directly:
+Open Claude Code and run:
 
 ```
-/plugin install laxima-example-skills@laxima-skills
+/plugin marketplace add laxima-tech/laxima-skills
+```
+
+This registers our marketplace so Claude Code can discover and install skills from it.
+
+### Step 2: Install the skills plugin
+
+**Option A** -- Install directly by name:
+
+```
+/plugin install laxima-skills@laxima-skills
+```
+
+**Option B** -- Browse and pick interactively:
+
+1. Run `/plugin` and select **Browse and install plugins**
+2. Select **laxima-skills**
+3. Select **laxima-example-skills**
+4. Select **Install now**
+
+### Step 3: Verify
+
+After installation, the skills are available in Claude Code. Try any of them -- for example, ask Claude to write a team update and it will use the **team-updates** skill automatically.
+
+### Updating
+
+To get the latest skills after we publish updates:
+
+```
+/plugin marketplace update
+```
+
+Or reinstall the plugin:
+
+```
+/plugin install laxima-skills@laxima-skills
 ```
 
 ## Repository Structure
@@ -38,40 +67,34 @@ Or install the example plugin directly:
 ```
 laxima-skills/
 ├── .claude-plugin/
-│   └── marketplace.json   # Plugin marketplace manifest
-├── skills/                # Individual skills
-│   └── <skill-name>/
-│       ├── SKILL.md       # Instructions and metadata (required)
-│       ├── scripts/       # Executable code (optional)
-│       ├── reference/     # Documentation (optional)
-│       └── assets/        # Templates, icons, etc. (optional)
+│   └── marketplace.json
+├── skills/
+│   ├── browser-testing/
+│   │   └── SKILL.md
+│   ├── canvas-design/
+│   │   ├── SKILL.md
+│   │   └── canvas-fonts/
+│   ├── company-branding/
+│   │   └── SKILL.md
+│   ├── frontend-design/
+│   │   └── SKILL.md
+│   ├── skill-author/
+│   │   └── SKILL.md
+│   └── team-updates/
+│       └── SKILL.md
 ├── template/
-│   └── SKILL.md           # Skill template for contributors
+│   └── SKILL.md
 ├── LICENSE
 └── README.md
 ```
 
 ## Creating a Skill
 
-Use the template in `template/SKILL.md` as a starting point:
+Use `template/SKILL.md` as a starting point. Every skill needs:
 
-```markdown
----
-name: my-skill-name
-description: A clear description of what this skill does and when to use it.
----
-
-# My Skill Name
-
-[Instructions here]
-```
-
-Every skill needs:
 - A folder under `skills/` with a `SKILL.md` file
 - YAML frontmatter with `name` and `description`
-- Markdown body with instructions Claude will follow
-
-See [How to create custom skills](https://support.claude.com/en/articles/12512198-creating-custom-skills) for full details.
+- Markdown body with instructions for Claude
 
 ## About LAXIMA
 
@@ -80,18 +103,6 @@ LAXIMA Systems is an enterprise AI automation company. We build autonomous AI sy
 - Website: [laxima.tech](https://laxima.tech)
 - Free AI Tools: [laxima.tech/tools](https://laxima.tech/tools)
 
-## Publish (maintainers)
-
-After changing skills or `marketplace.json`, push to the default branch so the marketplace stays in sync:
-
-```bash
-git add .
-git commit -m "Update skills or marketplace"
-git push origin main
-```
-
-Users then see updates after re-opening **Browse and install plugins** or re-adding the marketplace.
-
 ## License
 
-Apache 2.0 — see [LICENSE](LICENSE).
+Apache 2.0 -- see [LICENSE](LICENSE).
