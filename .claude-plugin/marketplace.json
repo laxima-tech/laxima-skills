@@ -1,0 +1,27 @@
+{
+  "name": "laxima-skills",
+  "owner": {
+    "name": "LAXIMA Systems",
+    "email": "contact@laxima.tech"
+  },
+  "metadata": {
+    "description": "LAXIMA AI automation skills for Claude",
+    "version": "1.0.0"
+  },
+  "plugins": [
+    {
+      "name": "laxima-example-skills",
+      "description": "Example skills: company branding, team updates, skill authoring, browser testing, frontend design, canvas design",
+      "source": "./",
+      "strict": false,
+      "skills": [
+        "./skills/company-branding",
+        "./skills/team-updates",
+        "./skills/skill-author",
+        "./skills/browser-testing",
+        "./skills/frontend-design",
+        "./skills/canvas-design"
+]
+    }
+  ]
+}
