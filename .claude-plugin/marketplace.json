@@ -11,7 +11,7 @@
   "plugins": [
     {
       "name": "laxima-skills",
-      "description": "Skills: company branding, team updates, skill authoring, browser testing, frontend design, canvas design",
+      "description": "Skills: company branding, team updates, skill authoring, browser testing, frontend design, canvas design, plus the Rattle language skills: rattle (write+prove .rt contracts), antt (cubical proof checker), contract-diff (semver refinement obligations) and antt-mcp (the proof checker as an MCP server)",
       "source": "./",
       "strict": false,
       "skills": [
@@ -20,8 +20,12 @@
         "./skills/skill-author",
         "./skills/browser-testing",
         "./skills/frontend-design",
-        "./skills/canvas-design"
-]
+        "./skills/canvas-design",
+        "./skills/rattle",
+        "./skills/antt",
+        "./skills/contract-diff",
+        "./skills/antt-mcp"
+      ]
     }
   ]
 }

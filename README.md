@@ -14,6 +14,10 @@ Skills are folders of instructions and resources that Claude loads dynamically t
 | **browser-testing** | Test local web apps with Playwright (screenshots, automation) |
 | **frontend-design** | Production-grade web UIs |
 | **canvas-design** | Visual art and posters via canvas with bundled fonts |
+| **rattle** | Write Rattle code with `requires`/`ensures` contracts and AnTT proofs |
+| **antt** | Write, check and fix definitions and proofs in AnTT (cubical type theory, Agda-like syntax) |
+| **contract-diff** | Diff the contracts between two releases: emit and prove the semver refinement obligations |
+| **antt-mcp** | The AnTT proof checker as an MCP server (check, report, type, normalise) |
 
 ## Installation Guide
 
